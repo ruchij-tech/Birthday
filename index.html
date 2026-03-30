@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 21st Birthday My Love ❤️</title>
+<style>
+  body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ff4d6d,#ff99ac);
+    color:#fff;
+    text-align:center;
+    overflow:hidden;
+  }
+
+  .container{
+    position:relative;
+    top:50%;
+    transform:translateY(-50%);
+    padding:20px;
+    max-width:700px;
+    margin:auto;
+  }
+
+  h1{font-size:2.4rem}
+  p{font-size:1.15rem;line-height:1.7}
+
+  button{
+    background:#fff;
+    color:#ff4d6d;
+    border:none;
+    padding:12px 22px;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:20px;
+  }
+
+  canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+  }
+
+  /* floating hearts */
+  .heart{
+    position:absolute;
+    color:#ff1744;
+    font-size:18px;
+    animation:float 6s linear infinite;
+  }
+
+  @keyframes float{
+    0%{transform:translateY(100vh);opacity:1}
+    100%{transform:translateY(-10vh);opacity:0}
+  }
+
+  /* surprise message */
+  .message-box{
+    display:none;
+    margin-top:25px;
+    background:rgba(255,255,255,0.15);
+    padding:20px;
+    border-radius:15px;
+    backdrop-filter:blur(10px);
+    font-size:1rem;
+  }
+
+  @media(max-width:600px){
+    h1{font-size:1.8rem}
+    p{font-size:1rem}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+  <h1>Happy 21st Birthday My Love ❤️</h1>
+
+  <p>
+    You are my peace 💖<br>
+    You are my happiness 💕<br>
+    You are my everything ❤️<br><br>
+    On your 21st birthday, I just want to remind you how special you are to me 💫
+  </p>
+
+  <button onclick="showSurprise()">Click for Surprise 🎁</button>
+
+  <div class="message-box" id="messageBox">
+    I feel so lucky to be your girlfriend ❤️<br><br>
+    I promise to love you forever with all my heart 💖<br><br>
+    I will be your constant and I will try to make all your birthdays special 🎂<br><br>
+    You are my favourite person in the whole world 💕<br><br>
+    I LOVE YOU SO MUCH BABY ❤️
+  </div>
+</div>
+
+<script>
+function showSurprise(){
+  document.getElementById('messageBox').style.display='block';
+}
+
+// floating hearts
+setInterval(()=>{
+  const h=document.createElement('div');
+  h.className='heart';
+  h.innerText='❤️';
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(Math.random()*20+10)+'px';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+
+// confetti
+const canvas=document.getElementById('confetti');
+const ctx=canvas.getContext('2d');
+
+function resize(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener('resize',resize);
+
+let confetti=[];
+for(let i=0;i<120;i++){
+  confetti.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*6+2,
+    d:Math.random()*100
+  });
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#fff";
+  ctx.beginPath();
+
+  for(let i=0;i<confetti.length;i++){
+    let c=confetti[i];
+    ctx.moveTo(c.x,c.y);
+    ctx.arc(c.x,c.y,c.r,0,Math.PI*2,true);
+  }
+
+  ctx.fill();
+
+  for(let i=0;i<confetti.length;i++){
+    let c=confetti[i];
+    c.y+=Math.cos(c.d)+1;
+    c.x+=Math.sin(c.d);
+
+    if(c.y>canvas.height){
+      c.y=0;
+      c.x=Math.random()*canvas.width;
+    }
+  }
+}
+
+setInterval(draw,20);
+</script>
+
+
+</body>
+</html>
